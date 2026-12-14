@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEE formula sheet</title>
+<meta name="claude:search" content="Searchable JEE Mains revision sheet with key formulas for Physics, Chemistry and Mathematics, grouped by chapter. Has a recall mode that hides formulas until tapped, a known/unknown tracker, and chapter jump chips. Also called formula cheat sheet or formula bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+html{color-scheme:light}body{margin:0}
+
+/* Layout: sticky control bar (subject tabs, search, modes), chapter chips, then dense card grid per chapter. Formula face is serif so maths reads like a textbook. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#151a22; --muted:#5b6574; --line:#dde1e8; --hover:#eef1f6;
+  --acc-p:#2457d6; --acc-c:#0c8a6b; --acc-m:#c2410c; --acc:#2457d6; --acc-soft:#e6edfc;
+  --soft-p:#e6edfc; --soft-c:#e1f3ee; --soft-m:#fbeadf;
+  --ok:#1f9d55;
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-math:'STIX Two Text','Cambria Math','Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1117; --surface:#161b23; --ink:#e7ebf1; --muted:#98a2b1; --line:#262d38; --hover:#1d242f;
+  --acc-p:#7ea3ff; --acc-c:#4fd1a8; --acc-m:#ff9a62;
+  --soft-p:#18233f; --soft-c:#12302a; --soft-m:#3a2417; --ok:#4cc27f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#161b23; --ink:#e7ebf1; --muted:#98a2b1; --line:#262d38; --hover:#1d242f;
+  --acc-p:#7ea3ff; --acc-c:#4fd1a8; --acc-m:#ff9a62;
+  --soft-p:#18233f; --soft-c:#12302a; --soft-m:#3a2417; --ok:#4cc27f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+body[data-sub="p"]{--acc:var(--acc-p);--acc-soft:var(--soft-p)}
+body[data-sub="c"]{--acc:var(--acc-c);--acc-soft:var(--soft-c)}
+body[data-sub="m"]{--acc:var(--acc-m);--acc-soft:var(--soft-m)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-head);font-size:1.25rem;margin:0;letter-spacing:-.01em}
+.prog{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{font:600 .95rem var(--f-head);padding:9px 8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tab small{font:500 .7rem var(--f-body);font-variant-numeric:tabular-nums}
+.tab .meter{width:70%;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.tab .meter i{display:block;height:100%;background:var(--ok);width:0}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 200px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.search:focus-visible,.tab:focus-visible,.chip:focus-visible,.btn:focus-visible,.card:focus-visible,.chk:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{font:500 .85rem var(--f-body);padding:8px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:thin}
+.chip{flex:none;font:500 .8rem var(--f-body);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.chip:hover{background:var(--acc-soft)}
+section.ch{padding-top:22px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 150px)}
+section.ch h2{font:700 1.05rem var(--f-head);margin:0 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.ch h2 em{font:500 .75rem var(--f-body);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+section.ch h2 span.cnt{font:500 .75rem var(--f-body);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:8px}
+.card{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 40px 10px 12px;cursor:default}
+.card .nm{font-size:.74rem;color:var(--muted);margin-bottom:3px}
+.card .fm{font-family:var(--f-math);font-size:1.12rem;line-height:1.7;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.card.known{background:var(--bg);opacity:.55}
+.card.known .fm{text-decoration:none}
+.chk{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:transparent;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.chk:hover{border-color:var(--ok)}
+.card.known .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+body.recall .card:not(.shown) .fm{filter:blur(9px);user-select:none;cursor:pointer}
+body.recall .card:not(.shown){cursor:pointer}
+body.recall .card:not(.shown) .nm::after{content:"  · tap to reveal";color:var(--acc)}
+body.hidek .card.known{display:none}
+.tag{font:600 .65rem var(--f-body);padding:1px 6px;border-radius:4px;background:var(--acc-soft);color:var(--ink);letter-spacing:.04em;text-transform:uppercase}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+.sq>span{border-top:1px solid currentColor;padding:0 .08em}
+sub,sup{line-height:0}
+.foot{margin-top:36px;font-size:.8rem;color:var(--muted)}
+@media (max-width:520px){.tab{font-size:.85rem}.btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="top"><h1>JEE formula sheet</h1><div class="prog" id="prog"></div></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tools">
+      <input id="q" class="search" type="search" placeholder="Search all subjects: Bernoulli, Nernst, tangent…" autocomplete="off" aria-label="Search formulas">
+      <button class="btn" id="recall" aria-pressed="false">Recall mode</button>
+      <button class="btn" id="hidek" aria-pressed="false">Hide known</button>
+      <button class="btn" id="reset">Reset ticks</button>
+    </div>
+  </header>
+  <nav class="chips" id="chips" aria-label="Chapters"></nav>
+  <main id="main"></main>
+  <p class="foot">Recall mode blurs every formula. Tap a card to reveal it, then tick it when you can write it from memory. Ticks stay in this browser. Verify any value against your Aakash module before relying on it in a test.</p>
+</div>
+
+<script>
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sq=a=>`<span class="sq">√<span>${a}</span></span>`;
+
+/* ================= PHYSICS ================= */
+const PHY=[
+{n:'Units, dimensions, errors',f:[
+['Common dimensions',`[F]=MLT<sup>−2</sup> · [E]=ML<sup>2</sup>T<sup>−2</sup> · [P]=ML<sup>−1</sup>T<sup>−2</sup> · [h]=ML<sup>2</sup>T<sup>−1</sup> · [G]=M<sup>−1</sup>L<sup>3</sup>T<sup>−2</sup>`],
+['Error in product or quotient',`x = a<sup>m</sup>b<sup>n</sup> ⇒ ${fr('Δx','x')} = m${fr('Δa','a')} + n${fr('Δb','b')}`],
+['Error in sum or difference',`Δx = Δa + Δb`],
+['Mean absolute error',`Δā = ${fr('Σ|Δa<sub>i</sub>|','n')}`],
+['Vernier least count',`LC = 1 MSD − 1 VSD`],
+['Screw gauge least count',`LC = ${fr('pitch','no. of circular divisions')}`]]},
+
+{n:'Kinematics',f:[
+['Equations of motion',`v = u + at · s = ut + ½at<sup>2</sup> · v<sup>2</sup> = u<sup>2</sup> + 2as`],
+['Distance in nth second',`s<sub>n</sub> = u + ${fr('a','2')}(2n − 1)`],
+['Calculus form',`v = ${fr('dx','dt')} · a = ${fr('dv','dt')} = v${fr('dv','dx')}`],
+['Projectile (level ground)',`T = ${fr('2u sinθ','g')} · H = ${fr('u<sup>2</sup>sin<sup>2</sup>θ','2g')} · R = ${fr('u<sup>2</sup>sin 2θ','g')}`],
+['Trajectory',`y = x tanθ − ${fr('g x<sup>2</sup>','2u<sup>2</sup>cos<sup>2</sup>θ')}`],
+['Range facts',`R<sub>max</sub> = ${fr('u<sup>2</sup>','g')} at 45° · R(θ) = R(90° − θ) · H = ${fr('R tanθ','4')}`],
+['Relative velocity',`v<sub>AB</sub> = v<sub>A</sub> − v<sub>B</sub>`],
+['River crossing',`min time: t = ${fr('d','v<sub>b</sub>')} (head ⟂ bank) · zero drift: sinθ = ${fr('v<sub>r</sub>','v<sub>b</sub>')}`],
+['Circular motion',`a<sub>c</sub> = ${fr('v<sup>2</sup>','r')} = ω<sup>2</sup>r · v = ωr · a<sub>net</sub> = ${sq('a<sub>t</sub><sup>2</sup> + a<sub>c</sub><sup>2</sup>')}`],
+['Free fall',`v = ${sq('2gh')} · t = ${sq(fr('2h','g'))}`]]},
+
+{n:'Laws of motion, friction',f:[
+['Newton II',`F = ${fr('dp','dt')} · Impulse J = FΔt = Δp`],
+['Friction',`f<sub>s</sub> ≤ μ<sub>s</sub>N · f<sub>k</sub> = μ<sub>k</sub>N · angle of repose: tanθ = μ`],
+['Block on incline',`a = g(sinθ − μ cosθ) down the slope`],
+['Atwood machine',`a = ${fr('(m<sub>1</sub> − m<sub>2</sub>)g','m<sub>1</sub> + m<sub>2</sub>')} · T = ${fr('2m<sub>1</sub>m<sub>2</sub>g','m<sub>1</sub> + m<sub>2</sub>')}`],
+['Block on table + hanging mass',`a = ${fr('m<sub>2</sub>g','m<sub>1</sub> + m<sub>2</sub>')} · T = ${fr('m<sub>1</sub>m<sub>2</sub>g','m<sub>1</sub> + m<sub>2</sub>')}`],
+['Lift (apparent weight)',`N = m(g ± a) (up +, down −)`],
+['Banking, no friction',`tanθ = ${fr('v<sup>2</sup>','rg')}`],
+['Banking with friction',`v<sup>2</sup> = rg ${fr('μ + tanθ','1 − μ tanθ')}`],
+['Vertical circle (string)',`v<sub>top,min</sub> = ${sq('gr')} · v<sub>bottom,min</sub> = ${sq('5gr')} · T<sub>bottom</sub> − T<sub>top</sub> = 6mg`],
+['Rocket thrust',`F = v<sub>rel</sub>${fr('dm','dt')} · v = u + v<sub>rel</sub> ln${fr('m<sub>0</sub>','m')}`],
+['Conical pendulum',`T = 2π${sq(fr('L cosθ','g'))}`]]},
+
+{n:'Work, energy, power, collisions',f:[
+['Work',`W = F·d cosθ = ∫F dx`],
+['Energies',`K = ½mv<sup>2</sup> = ${fr('p<sup>2</sup>','2m')} · U<sub>g</sub> = mgh · U<sub>spring</sub> = ½kx<sup>2</sup>`],
+['Work–energy theorem',`W<sub>net</sub> = ΔK · conservative force: F = −${fr('dU','dx')}`],
+['Power',`P = ${fr('dW','dt')} = F·v`],
+['Coefficient of restitution',`e = ${fr('v<sub>2</sub> − v<sub>1</sub>','u<sub>1</sub> − u<sub>2</sub>')}`],
+['Elastic collision (1D)',`v<sub>1</sub> = ${fr('(m<sub>1</sub> − m<sub>2</sub>)u<sub>1</sub> + 2m<sub>2</sub>u<sub>2</sub>','m<sub>1</sub> + m<sub>2</sub>')}`],
+['Perfectly inelastic',`v = ${fr('m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub>','m<sub>1</sub> + m<sub>2</sub>')}`],
+['KE lost in collision',`ΔK = ½μ(u<sub>1</sub> − u<sub>2</sub>)<sup>2</sup>(1 − e<sup>2</sup>), μ = ${fr('m<sub>1</sub>m<sub>2</sub>','m<sub>1</sub> + m<sub>2</sub>')}`],
+['Bounce height',`h<sub>n</sub> = e<sup>2n</sup>h<sub>0</sub>`],
+['Centre of mass',`r<sub>cm</sub> = ${fr('Σ m<sub>i</sub>r<sub>i</sub>','Σ m<sub>i</sub>')} · a<sub>cm</sub> = ${fr('F<sub>ext</sub>','M')}`]]},
+
+{n:'Rotational motion',f:[
+['Moment of inertia: ring, disc',`ring MR<sup>2</sup> · disc ½MR<sup>2</sup> · hollow cylinder MR<sup>2</sup> · solid cylinder ½MR<sup>2</sup>`],
+['Moment of inertia: sphere',`solid sphere ${fr('2','5')}MR<sup>2</sup> · hollow sphere ${fr('2','3')}MR<sup>2</sup>`],
+['Moment of inertia: rod',`about centre ${fr('ML<sup>2</sup>','12')} · about end ${fr('ML<sup>2</sup>','3')}`],
+['Axis theorems',`parallel: I = I<sub>cm</sub> + Md<sup>2</sup> · perpendicular (lamina): I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub>`],
+['Dynamics',`τ = Iα · L = Iω · τ = ${fr('dL','dt')} · K = ½Iω<sup>2</sup>`],
+['Rolling without slipping',`v = ωR · K = ½mv<sup>2</sup>(1 + ${fr('k<sup>2</sup>','R<sup>2</sup>')})`],
+['Rolling down incline',`a = ${fr('g sinθ','1 + k<sup>2</sup>/R<sup>2</sup>')} · f = ${fr('mg sinθ','1 + R<sup>2</sup>/k<sup>2</sup>')}`],
+['Angular equations',`ω = ω<sub>0</sub> + αt · θ = ω<sub>0</sub>t + ½αt<sup>2</sup> · ω<sup>2</sup> = ω<sub>0</sub><sup>2</sup> + 2αθ`],
+['Conservation',`I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub> (no external torque)`],
+['Toppling / equilibrium',`τ<sub>net</sub> = 0 and F<sub>net</sub> = 0`]]},
+
+{n:'Gravitation',f:[
+['Newton’s law',`F = ${fr('GMm','r<sup>2</sup>')} · g = ${fr('GM','R<sup>2</sup>')}`],
+['g with height',`g′ = g${fr('R<sup>2</sup>','(R + h)<sup>2</sup>')} ≈ g(1 − ${fr('2h','R')})`],
+['g with depth',`g′ = g(1 − ${fr('d','R')})`],
+['g with latitude',`g′ = g − Rω<sup>2</sup>cos<sup>2</sup>λ`],
+['Potential and energy',`V = −${fr('GM','r')} · U = −${fr('GMm','r')} · E<sub>orbit</sub> = −${fr('GMm','2r')}`],
+['Escape and orbital speed',`v<sub>e</sub> = ${sq('2gR')} = ${sq(fr('2GM','R'))} · v<sub>o</sub> = ${sq(fr('GM','r'))} · v<sub>e</sub> = ${sq('2')}v<sub>o</sub>`],
+['Kepler',`T<sup>2</sup> = ${fr('4π<sup>2</sup>','GM')}r<sup>3</sup> · areal velocity ${fr('dA','dt')} = ${fr('L','2m')}`],
+['Field of solid sphere',`inside: g ∝ r · outside: g ∝ 1/r<sup>2</sup> · hollow shell inside = 0`],
+['Binding energy of satellite',`B.E. = ${fr('GMm','2r')}`]]},
+
+{n:'Properties of matter',f:[
+['Elasticity',`Y = ${fr('F/A','ΔL/L')} · B = −${fr('VΔP','ΔV')} · η = ${fr('F/A','θ')}`],
+['Wire stretched',`ΔL = ${fr('FL','AY')} · k = ${fr('YA','L')} · U = ½ × stress × strain × volume`],
+['Poisson ratio',`σ = −${fr('lateral strain','longitudinal strain')}`],
+['Fluid pressure',`P = P<sub>0</sub> + ρgh · buoyant force = ρVg`],
+['Continuity, Bernoulli',`A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub> · P + ½ρv<sup>2</sup> + ρgh = const`],
+['Torricelli',`v = ${sq('2gh')}`],
+['Stokes, terminal velocity',`F = 6πηrv · v<sub>t</sub> = ${fr('2r<sup>2</sup>(ρ − σ)g','9η')}`],
+['Surface tension',`T = ${fr('F','l')} · surface energy = TΔA`],
+['Excess pressure',`drop ${fr('2T','R')} · soap bubble ${fr('4T','R')}`],
+['Capillary rise',`h = ${fr('2T cosθ','rρg')}`],
+['Poiseuille flow',`Q = ${fr('πPr<sup>4</sup>','8ηl')}`]]},
+
+{n:'Thermal physics, KTG',f:[
+['First law',`ΔQ = ΔU + W · W = ∫P dV · ΔU = nC<sub>v</sub>ΔT`],
+['Specific heats',`C<sub>p</sub> − C<sub>v</sub> = R · γ = ${fr('C<sub>p</sub>','C<sub>v</sub>')} = 1 + ${fr('2','f')} · C<sub>v</sub> = ${fr('fR','2')}`],
+['Isothermal work',`W = nRT ln${fr('V<sub>2</sub>','V<sub>1</sub>')}`],
+['Adiabatic',`PV<sup>γ</sup> = const · TV<sup>γ−1</sup> = const · W = ${fr('P<sub>1</sub>V<sub>1</sub> − P<sub>2</sub>V<sub>2</sub>','γ − 1')}`],
+['Heat engine, refrigerator',`η = 1 − ${fr('T<sub>2</sub>','T<sub>1</sub>')} · COP = ${fr('T<sub>2</sub>','T<sub>1</sub> − T<sub>2</sub>')}`],
+['KTG pressure',`P = ${fr('1','3')}ρv<sub>rms</sub><sup>2</sup> = ${fr('1','3')}${fr('mN','V')}v<sub>rms</sub><sup>2</sup>`],
+['Speeds of molecules',`v<sub>rms</sub> = ${sq(fr('3RT','M'))} · v<sub>avg</sub> = ${sq(fr('8RT','πM'))} · v<sub>mp</sub> = ${sq(fr('2RT','M'))}`],
+['Energy',`K per molecule = ${fr('3','2')}kT · U = ${fr('f','2')}nRT`],
+['Mean free path',`λ = ${fr('1','√2 π d<sup>2</sup>n')}`],
+['Calorimetry',`Q = mcΔT · Q = mL`],
+['Expansion',`ΔL = LαΔT · area β = 2α · volume γ = 3α`],
+['Conduction',`${fr('dQ','dt')} = ${fr('KAΔT','L')} · R<sub>th</sub> = ${fr('L','KA')}`],
+['Radiation',`P = σAeT<sup>4</sup> · Wien: λ<sub>m</sub>T = b · Newton cooling: ${fr('dT','dt')} = −k(T − T<sub>0</sub>)`]]},
+
+{n:'Oscillations (SHM)',f:[
+['SHM basics',`x = A sin(ωt + φ) · v = ω${sq('A<sup>2</sup> − x<sup>2</sup>')} · a = −ω<sup>2</sup>x`],
+['Spring, pendulum',`T = 2π${sq(fr('m','k'))} · T = 2π${sq(fr('l','g'))} · physical: T = 2π${sq(fr('I','mgd'))}`],
+['Energy',`E = ½kA<sup>2</sup> = ½mω<sup>2</sup>A<sup>2</sup> · K = ½k(A<sup>2</sup> − x<sup>2</sup>)`],
+['Spring combinations',`series: ${fr('1','k')} = ${fr('1','k<sub>1</sub>')} + ${fr('1','k<sub>2</sub>')} · parallel: k = k<sub>1</sub> + k<sub>2</sub>`],
+['Cut spring',`k ∝ ${fr('1','length')}`],
+['Damped oscillation',`A = A<sub>0</sub>e<sup>−bt/2m</sup> · ω′ = ${sq('ω<sub>0</sub><sup>2</sup> − (b/2m)<sup>2</sup>')}`],
+['Torsional, LC',`T = 2π${sq(fr('I','C'))} · T = 2π${sq('LC')}`],
+['Liquid in U-tube',`T = 2π${sq(fr('l','2g'))}`]]},
+
+{n:'Waves and sound',f:[
+['Wave equation',`v = fλ = ${fr('ω','k')} · y = A sin(kx − ωt)`],
+['Speed on string, in gas',`v = ${sq(fr('T','μ'))} · v = ${sq(fr('B','ρ'))} · v<sub>gas</sub> = ${sq(fr('γP','ρ'))}`],
+['String fixed both ends',`f<sub>n</sub> = ${fr('nv','2L')}`],
+['Closed pipe',`f = ${fr('(2n − 1)v','4L')} (odd harmonics only)`],
+['Open pipe',`f = ${fr('nv','2L')}`],
+['Beats',`f<sub>beat</sub> = |f<sub>1</sub> − f<sub>2</sub>|`],
+['Doppler',`f′ = f${fr('v ± v<sub>o</sub>','v ∓ v<sub>s</sub>')}`],
+['Intensity',`I = ½ρω<sup>2</sup>A<sup>2</sup>v · β = 10 log<sub>10</sub>${fr('I','I<sub>0</sub>')} dB`],
+['Interference',`I = I<sub>1</sub> + I<sub>2</sub> + 2${sq('I<sub>1</sub>I<sub>2</sub>')}cosφ · I<sub>max</sub> = (${sq('I<sub>1</sub>')} + ${sq('I<sub>2</sub>')})<sup>2</sup>`],
+['End correction',`e = 0.6r (open pipe: 1.2r total)`]]},
+
+{n:'Electrostatics',f:[
+['Coulomb, field, potential',`F = ${fr('kq<sub>1</sub>q<sub>2</sub>','r<sup>2</sup>')} · E = ${fr('kq','r<sup>2</sup>')} · V = ${fr('kq','r')} · k = ${fr('1','4πε<sub>0</sub>')}`],
+['Dipole',`p = qd · τ = p × E · U = −p·E`],
+['Dipole field',`axial: ${fr('2kp','r<sup>3</sup>')} · equatorial: ${fr('kp','r<sup>3</sup>')}`],
+['Gauss law',`∮E·dA = ${fr('q<sub>in</sub>','ε<sub>0</sub>')}`],
+['Line, sheet, surface',`line: ${fr('λ','2πε<sub>0</sub>r')} · sheet: ${fr('σ','2ε<sub>0</sub>')} · conductor surface: ${fr('σ','ε<sub>0</sub>')}`],
+['Ring axis',`E = ${fr('kQx','(R<sup>2</sup> + x<sup>2</sup>)<sup>3/2</sup>')} · V = ${fr('kQ','√(R<sup>2</sup> + x<sup>2</sup>)')}`],
+['Solid sphere (insulating)',`inside E = ${fr('kQr','R<sup>3</sup>')} · V<sub>centre</sub> = ${fr('3kQ','2R')}`],
+['Potential from field',`V = −∫E·dr · E = −${fr('dV','dr')}`],
+['Capacitance',`C = ${fr('Q','V')} · parallel plate ${fr('ε<sub>0</sub>A','d')} · with dielectric ${fr('Kε<sub>0</sub>A','d')} · sphere 4πε<sub>0</sub>R`],
+['Energy',`U = ½CV<sup>2</sup> = ${fr('Q<sup>2</sup>','2C')} · u = ½ε<sub>0</sub>E<sup>2</sup>`],
+['Combinations',`series ${fr('1','C')} = Σ${fr('1','C<sub>i</sub>')} · parallel C = ΣC<sub>i</sub>`],
+['Energy lost joining capacitors',`ΔU = ${fr('C<sub>1</sub>C<sub>2</sub>','2(C<sub>1</sub> + C<sub>2</sub>)')}(V<sub>1</sub> − V<sub>2</sub>)<sup>2</sup>`],
+['Force between plates',`F = ${fr('Q<sup>2</sup>','2ε<sub>0</sub>A')} = ½ε<sub>0</sub>E<sup>2</sup>A`],
+['Slab of thickness t',`C = ${fr('ε<sub>0</sub>A','d − t + t/K')}`]]},
+
+{n:'Current electricity',f:[
+['Drift',`I = nAev<sub>d</sub> · J = σE · μ = ${fr('v<sub>d</sub>','E')}`],
+['Resistance',`R = ρ${fr('l','A')} · R<sub>T</sub> = R<sub>0</sub>(1 + αΔT)`],
+['Power, heat',`P = VI = I<sup>2</sup>R = ${fr('V<sup>2</sup>','R')} · H = I<sup>2</sup>Rt`],
+['Cell',`V = E − Ir · max power when R = r · P<sub>max</sub> = ${fr('E<sup>2</sup>','4r')}`],
+['Cell grouping',`n in series: nE, nr · m in parallel: E, ${fr('r','m')}`],
+['Wheatstone, metre bridge',`${fr('P','Q')} = ${fr('R','S')} · X = R${fr('100 − l','l')}`],
+['Potentiometer',`${fr('E<sub>1</sub>','E<sub>2</sub>')} = ${fr('l<sub>1</sub>','l<sub>2</sub>')} · r = R${fr('l<sub>1</sub> − l<sub>2</sub>','l<sub>2</sub>')}`],
+['Galvanometer shunt',`S = ${fr('I<sub>g</sub>G','I − I<sub>g</sub>')}`],
+['Voltmeter series resistance',`R = ${fr('V','I<sub>g</sub>')} − G`],
+['RC charging, discharging',`q = Q(1 − e<sup>−t/RC</sup>) · q = Qe<sup>−t/RC</sup> · τ = RC`],
+['Kirchhoff',`ΣI<sub>in</sub> = ΣI<sub>out</sub> (junction) · ΣV = 0 (loop)`]]},
+
+{n:'Magnetism, EMI, AC',f:[
+['Biot–Savart',`dB = ${fr('μ<sub>0</sub>','4π')}${fr('I dl sinθ','r<sup>2</sup>')}`],
+['Straight wire',`B = ${fr('μ<sub>0</sub>I','2πr')} (infinite) · ${fr('μ<sub>0</sub>I','4πd')}(sinα + sinβ) (finite)`],
+['Loop',`centre ${fr('μ<sub>0</sub>I','2R')} · axis ${fr('μ<sub>0</sub>IR<sup>2</sup>','2(R<sup>2</sup> + x<sup>2</sup>)<sup>3/2</sup>')} · arc ${fr('μ<sub>0</sub>Iθ','4πR')}`],
+['Solenoid, toroid',`B = μ<sub>0</sub>nI · B = ${fr('μ<sub>0</sub>NI','2πr')}`],
+['Ampere law',`∮B·dl = μ<sub>0</sub>I<sub>enc</sub>`],
+['Lorentz force',`F = q(v × B) · r = ${fr('mv','qB')} · T = ${fr('2πm','qB')} · pitch = v cosθ·T`],
+['Force on wire',`F = Il × B · ${fr('F','l')} = ${fr('μ<sub>0</sub>I<sub>1</sub>I<sub>2</sub>','2πd')} (parallel wires)`],
+['Torque on loop',`τ = NIAB sinθ = m × B · U = −m·B`],
+['Flux, Faraday',`Φ = B·A · ε = −N${fr('dΦ','dt')} · motional ε = Blv`],
+['Inductance',`Φ = LI · ε = −L${fr('dI','dt')} · U = ½LI<sup>2</sup> · L<sub>sol</sub> = μ<sub>0</sub>n<sup>2</sup>Al`],
+['LR circuit',`I = I<sub>0</sub>(1 − e<sup>−t/τ</sup>) · τ = ${fr('L','R')}`],
+['AC reactance, impedance',`X<sub>L</sub> = ωL · X<sub>C</sub> = ${fr('1','ωC')} · Z = ${sq('R<sup>2</sup> + (X<sub>L</sub> − X<sub>C</sub>)<sup>2</sup>')}`],
+['AC phase and power',`tanφ = ${fr('X<sub>L</sub> − X<sub>C</sub>','R')} · P = V<sub>rms</sub>I<sub>rms</sub>cosφ · I<sub>rms</sub> = ${fr('I<sub>0</sub>','√2')}`],
+['Resonance',`ω<sub>0</sub> = ${fr('1','√(LC)')} · Q = ${fr('ω<sub>0</sub>L','R')}`],
+['Transformer',`${fr('V<sub>s</sub>','V<sub>p</sub>')} = ${fr('N<sub>s</sub>','N<sub>p</sub>')} = ${fr('I<sub>p</sub>','I<sub>s</sub>')}`],
+['Magnetic moment',`m = IA · orbital m = ${fr('e','2m<sub>e</sub>')}L`]]},
+
+{n:'Electromagnetic waves',f:[
+['Speed',`c = ${fr('1','√(μ<sub>0</sub>ε<sub>0</sub>)')} · E<sub>0</sub> = cB<sub>0</sub>`],
+['Medium',`v = ${fr('1','√(με)')} · n = ${sq('μ<sub>r</sub>ε<sub>r</sub>')}`],
+['Intensity',`I = ½ε<sub>0</sub>E<sub>0</sub><sup>2</sup>c = ${fr('E<sub>0</sub><sup>2</sup>','2μ<sub>0</sub>c')}`],
+['Momentum, pressure',`p = ${fr('U','c')} · pressure = ${fr('I','c')} (absorbed), ${fr('2I','c')} (reflected)`],
+['Displacement current',`I<sub>d</sub> = ε<sub>0</sub>${fr('dΦ<sub>E</sub>','dt')}`]]},
+
+{n:'Ray and wave optics',f:[
+['Snell, critical angle',`n<sub>1</sub>sin i = n<sub>2</sub>sin r · sin C = ${fr('1','n')}`],
+['Mirror',`${fr('1','v')} + ${fr('1','u')} = ${fr('1','f')} · f = ${fr('R','2')} · m = −${fr('v','u')}`],
+['Refraction at spherical surface',`${fr('n<sub>2</sub>','v')} − ${fr('n<sub>1</sub>','u')} = ${fr('n<sub>2</sub> − n<sub>1</sub>','R')}`],
+['Thin lens',`${fr('1','v')} − ${fr('1','u')} = ${fr('1','f')} · lens maker: ${fr('1','f')} = (n − 1)(${fr('1','R<sub>1</sub>')} − ${fr('1','R<sub>2</sub>')})`],
+['Power, combination',`P = ${fr('1','f')} (D) · P = P<sub>1</sub> + P<sub>2</sub> − dP<sub>1</sub>P<sub>2</sub>`],
+['Apparent depth, shift',`apparent = ${fr('real','n')} · normal shift = t(1 − ${fr('1','n')})`],
+['Prism',`δ = i + e − A · n = ${fr('sin((A + δ<sub>m</sub>)/2)','sin(A/2)')} · small angle: δ = (n − 1)A`],
+['Dispersion',`ω = ${fr('n<sub>v</sub> − n<sub>r</sub>','n<sub>y</sub> − 1')}`],
+['Microscope',`M = −${fr('v<sub>o</sub>','u<sub>o</sub>')}(1 + ${fr('D','f<sub>e</sub>')}) · simple: M = 1 + ${fr('D','f')}`],
+['Telescope',`M = ${fr('f<sub>o</sub>','f<sub>e</sub>')} · length L = f<sub>o</sub> + f<sub>e</sub>`],
+['YDSE',`β = ${fr('λD','d')} · path diff = ${fr('yd','D')} · I = 4I<sub>0</sub>cos<sup>2</sup>${fr('φ','2')}`],
+['Single slit',`minima: a sinθ = nλ · central width = ${fr('2λD','a')}`],
+['Polarisation',`Brewster: tanθ<sub>p</sub> = n · Malus: I = I<sub>0</sub>cos<sup>2</sup>θ`],
+['Thin film (reflected)',`constructive: 2nt cos r = (2m − 1)${fr('λ','2')}`],
+['Resolving power',`microscope ${fr('2n sinθ','1.22λ')} · telescope ${fr('D','1.22λ')}`]]},
+
+{n:'Modern physics, nuclei',f:[
+['Photon',`E = hν = ${fr('hc','λ')} ≈ ${fr('12400','λ(Å)')} eV`],
+['Photoelectric',`K<sub>max</sub> = hν − φ = eV<sub>s</sub> · φ = hν<sub>0</sub>`],
+['de Broglie',`λ = ${fr('h','p')} = ${fr('h','√(2mK)')} · electron: λ = ${fr('12.27','√V')} Å`],
+['Bohr model',`r<sub>n</sub> = 0.529${fr('n<sup>2</sup>','Z')} Å · E<sub>n</sub> = −13.6${fr('Z<sup>2</sup>','n<sup>2</sup>')} eV · v<sub>n</sub> = 2.19×10<sup>6</sup>${fr('Z','n')} m/s`],
+['Spectral lines',`${fr('1','λ')} = RZ<sup>2</sup>(${fr('1','n<sub>1</sub><sup>2</sup>')} − ${fr('1','n<sub>2</sub><sup>2</sup>')}) · lines = ${fr('n(n − 1)','2')}`],
+['Angular momentum',`L = ${fr('nh','2π')}`],
+['Radioactive decay',`N = N<sub>0</sub>e<sup>−λt</sup> = N<sub>0</sub>(½)<sup>t/T</sup> · T<sub>½</sub> = ${fr('0.693','λ')} · τ = ${fr('1','λ')} · A = λN`],
+['Nuclear size',`R = R<sub>0</sub>A<sup>1/3</sup>, R<sub>0</sub> = 1.2 fm`],
+['Mass defect',`E = Δm c<sup>2</sup> · 1 u = 931.5 MeV`],
+['X-rays',`λ<sub>min</sub> = ${fr('hc','eV')} · Moseley: ${sq('ν')} = a(Z − b)`]]},
+
+{n:'Semiconductors, logic gates',f:[
+['Intrinsic carriers',`n<sub>e</sub>n<sub>h</sub> = n<sub>i</sub><sup>2</sup>`],
+['Transistor currents',`I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub> · α = ${fr('I<sub>C</sub>','I<sub>E</sub>')} · β = ${fr('I<sub>C</sub>','I<sub>B</sub>')} = ${fr('α','1 − α')}`],
+['Voltage gain (CE)',`A<sub>v</sub> = β${fr('R<sub>L</sub>','R<sub>in</sub>')}`],
+['Rectifier frequency',`half wave f<sub>out</sub> = f · full wave f<sub>out</sub> = 2f`],
+['Gate identities',`NAND, NOR are universal · De Morgan: (A + B)′ = A′·B′ · (A·B)′ = A′ + B′`]]}
+];
+
+/* ================= CHEMISTRY ================= */
+const CHE=[
+{n:'Mole concept',f:[
+['Moles',`n = ${fr('w','M')} = ${fr('N','N<sub>A</sub>')} = ${fr('V<sub>STP</sub>','22.4 L')}`],
+['Concentration terms',`M = ${fr('n','V(L)')} · m = ${fr('n','kg solvent')} · N = M × n-factor`],
+['Mole fraction',`x<sub>A</sub> = ${fr('n<sub>A</sub>','n<sub>A</sub> + n<sub>B</sub>')}`],
+['Dilution, mixing',`M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> · M<sub>mix</sub> = ${fr('M<sub>1</sub>V<sub>1</sub> + M<sub>2</sub>V<sub>2</sub>','V<sub>1</sub> + V<sub>2</sub>')}`],
+['Equivalent weight',`E = ${fr('M','n-factor')} · eq = ${fr('w','E')} · N<sub>1</sub>V<sub>1</sub> = N<sub>2</sub>V<sub>2</sub>`],
+['n-factor: KMnO₄',`acidic 5 · neutral 3 · basic 1 · K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (acidic) 6`],
+['Molality from molarity',`m = ${fr('1000 M','1000 ρ − M·M<sub>solute</sub>')}`],
+['Percent composition',`% = ${fr('mass of element in 1 mol','molar mass')} × 100`],
+['Average molar mass',`M<sub>avg</sub> = Σ x<sub>i</sub>M<sub>i</sub>`]]},
+
+{n:'Atomic structure',f:[
+['Bohr radius, energy',`r<sub>n</sub> = 0.529${fr('n<sup>2</sup>','Z')} Å · E<sub>n</sub> = −13.6${fr('Z<sup>2</sup>','n<sup>2</sup>')} eV · v<sub>n</sub> = 2.18×10<sup>6</sup>${fr('Z','n')} m/s`],
+['Rydberg',`${fr('1','λ')} = R<sub>H</sub>Z<sup>2</sup>(${fr('1','n<sub>1</sub><sup>2</sup>')} − ${fr('1','n<sub>2</sub><sup>2</sup>')}), R<sub>H</sub> = 1.097×10<sup>7</sup> m<sup>−1</sup>`],
+['de Broglie, Heisenberg',`λ = ${fr('h','mv')} · Δx·Δp ≥ ${fr('h','4π')}`],
+['Nodes',`radial = n − l − 1 · angular = l · total = n − 1`],
+['Orbital angular momentum',`${sq('l(l + 1)')}${fr('h','2π')}`],
+['Spin-only magnetic moment',`μ = ${sq('n(n + 2)')} BM`],
+['Capacity',`subshell 2(2l + 1) · shell 2n<sup>2</sup> · orbitals in shell n<sup>2</sup>`],
+['Photon energy, photoelectric',`E = hν = ${fr('hc','λ')} · hν = hν<sub>0</sub> + ½mv<sup>2</sup>`],
+['Aufbau',`fill by (n + l), lower n first when tied`]]},
+
+{n:'Gaseous state',f:[
+['Ideal gas',`PV = nRT · R = 0.0821 L atm/mol K = 8.314 J/mol K`],
+['Density',`d = ${fr('PM','RT')}`],
+['Dalton, Graham',`P = ΣP<sub>i</sub> · ${fr('r<sub>1</sub>','r<sub>2</sub>')} = ${sq(fr('M<sub>2</sub>','M<sub>1</sub>'))}`],
+['Speeds',`u<sub>rms</sub> = ${sq(fr('3RT','M'))} · u<sub>avg</sub> = ${sq(fr('8RT','πM'))} · u<sub>mp</sub> = ${sq(fr('2RT','M'))} · ratio 1 : 1.128 : 1.224`],
+['Kinetic energy',`KE = ${fr('3','2')}nRT per mole · ${fr('3','2')}kT per molecule`],
+['van der Waals',`(P + ${fr('an<sup>2</sup>','V<sup>2</sup>')})(V − nb) = nRT`],
+['Compressibility',`Z = ${fr('PV','nRT')}`],
+['Critical constants',`V<sub>c</sub> = 3b · P<sub>c</sub> = ${fr('a','27b<sup>2</sup>')} · T<sub>c</sub> = ${fr('8a','27Rb')}`],
+['Boyle temperature',`T<sub>B</sub> = ${fr('a','Rb')}`]]},
+
+{n:'Thermodynamics, thermochemistry',f:[
+['First law',`ΔU = q + w · w = −P<sub>ext</sub>ΔV`],
+['Enthalpy',`H = U + PV · ΔH = ΔU + Δn<sub>g</sub>RT`],
+['Isothermal reversible work',`w = −2.303 nRT log${fr('V<sub>2</sub>','V<sub>1</sub>')}`],
+['Entropy',`ΔS = ${fr('q<sub>rev</sub>','T')} · ΔS = nR ln${fr('V<sub>2</sub>','V<sub>1</sub>')} + nC<sub>v</sub> ln${fr('T<sub>2</sub>','T<sub>1</sub>')}`],
+['Gibbs energy',`ΔG = ΔH − TΔS · ΔG° = −RT ln K · ΔG = ΔG° + RT ln Q`],
+['Hess, formation',`ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants)`],
+['Bond enthalpy',`ΔH = Σ BE(reactants) − Σ BE(products)`],
+['Kirchhoff',`ΔH<sub>2</sub> − ΔH<sub>1</sub> = ΔC<sub>p</sub>(T<sub>2</sub> − T<sub>1</sub>)`],
+['Heat capacities',`C<sub>p</sub> − C<sub>v</sub> = R · q = mcΔT`],
+['Adiabatic reversible',`TV<sup>γ−1</sup> = const · w = nC<sub>v</sub>ΔT`],
+['Spontaneity',`ΔG < 0 spontaneous · ΔG = 0 equilibrium · Trouton: ${fr('ΔH<sub>vap</sub>','T<sub>b</sub>')} ≈ 88 J/mol K`]]},
+
+{n:'Chemical equilibrium',f:[
+['Equilibrium constants',`K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn<sub>g</sub></sup>`],
+['Direction',`Q < K forward · Q > K reverse · reverse reaction K′ = ${fr('1','K')} · nA ⇌ … K<sup>n</sup>`],
+['Thermo link',`ΔG° = −RT ln K = −2.303RT log K`],
+['van’t Hoff equation',`log${fr('K<sub>2</sub>','K<sub>1</sub>')} = ${fr('ΔH°','2.303R')}(${fr('1','T<sub>1</sub>')} − ${fr('1','T<sub>2</sub>')})`],
+['Degree of dissociation',`α = ${fr('D − d','(n − 1)d')} (D theoretical, d observed vapour density)`],
+['Combined reactions',`add reactions ⇒ multiply K · subtract ⇒ divide K`],
+['Le Chatelier',`system shifts to oppose the change · catalyst changes rate, not K`]]},
+
+{n:'Ionic equilibrium',f:[
+['pH',`pH = −log[H<sup>+</sup>] · pH + pOH = 14 · K<sub>w</sub> = 10<sup>−14</sup> (298 K)`],
+['Weak acid',`α = ${sq(fr('K<sub>a</sub>','C'))} · [H<sup>+</sup>] = ${sq('K<sub>a</sub>C')}`],
+['Weak base',`[OH<sup>−</sup>] = ${sq('K<sub>b</sub>C')} · K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub>`],
+['Buffer (Henderson)',`pH = pK<sub>a</sub> + log${fr('[salt]','[acid]')} · pOH = pK<sub>b</sub> + log${fr('[salt]','[base]')}`],
+['Hydrolysis',`K<sub>h</sub> = ${fr('K<sub>w</sub>','K<sub>a</sub>')} (anion) · ${fr('K<sub>w</sub>','K<sub>b</sub>')} (cation) · h = ${sq(fr('K<sub>h</sub>','C'))}`],
+['Salt pH',`WA + SB: pH = 7 + ½(pK<sub>a</sub> + log C) · SA + WB: pH = 7 − ½(pK<sub>b</sub> + log C) · WA + WB: pH = 7 + ½(pK<sub>a</sub> − pK<sub>b</sub>)`],
+['Solubility product',`A<sub>x</sub>B<sub>y</sub>: K<sub>sp</sub> = x<sup>x</sup>y<sup>y</sup>S<sup>x+y</sup>`],
+['Precipitation',`precipitates when ionic product > K<sub>sp</sub>`],
+['Buffer capacity',`maximum when pH = pK<sub>a</sub> (equal salt and acid)`],
+['Polyprotic acid',`K<sub>a1</sub> ≫ K<sub>a2</sub> · pH set by first dissociation`],
+['Dilution of strong acid',`pH near 7: add 10<sup>−7</sup> to [H<sup>+</sup>]`]]},
+
+{n:'Electrochemistry',f:[
+['Cell potential',`E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>`],
+['Nernst (298 K)',`E = E° − ${fr('0.0591','n')} log Q`],
+['Thermodynamics',`ΔG° = −nFE° · log K = ${fr('nE°','0.0591')} · F = 96500 C`],
+['Faraday',`w = ${fr('E · I · t','96500')} = ZIt`],
+['Conductivity',`κ = ${fr('1','R')}${fr('l','A')} = G × G* · Λ<sub>m</sub> = ${fr('1000κ','M')} (κ in S/cm)`],
+['Kohlrausch',`Λ<sub>m</sub> = Λ°<sub>m</sub> − A${sq('c')} · Λ°<sub>m</sub> = λ°<sub>+</sub> + λ°<sub>−</sub>`],
+['Weak electrolyte',`α = ${fr('Λ<sub>m</sub>','Λ°<sub>m</sub>')} · K<sub>a</sub> = ${fr('Cα<sup>2</sup>','1 − α')}`],
+['Concentration cell',`E = ${fr('0.0591','n')} log${fr('C<sub>2</sub>','C<sub>1</sub>')}`],
+['Electrolysis products',`moles of e<sup>−</sup> = ${fr('It','96500')}`]]},
+
+{n:'Chemical kinetics',f:[
+['Rate law',`r = k[A]<sup>m</sup>[B]<sup>n</sup> · unit of k = (mol L<sup>−1</sup>)<sup>1−n</sup>s<sup>−1</sup>`],
+['Zero order',`[A] = [A]<sub>0</sub> − kt · t<sub>½</sub> = ${fr('[A]<sub>0</sub>','2k')}`],
+['First order',`k = ${fr('2.303','t')} log${fr('[A]<sub>0</sub>','[A]')} · [A] = [A]<sub>0</sub>e<sup>−kt</sup> · t<sub>½</sub> = ${fr('0.693','k')}`],
+['Second order',`${fr('1','[A]')} = ${fr('1','[A]<sub>0</sub>')} + kt · t<sub>½</sub> = ${fr('1','k[A]<sub>0</sub>')}`],
+['Arrhenius',`k = Ae<sup>−E<sub>a</sub>/RT</sup> · log${fr('k<sub>2</sub>','k<sub>1</sub>')} = ${fr('E<sub>a</sub>','2.303R')}(${fr('1','T<sub>1</sub>')} − ${fr('1','T<sub>2</sub>')})`],
+['First order shortcuts',`t<sub>75%</sub> = 2t<sub>½</sub> · t<sub>99.9%</sub> ≈ 10t<sub>½</sub>`],
+['Parallel reactions',`k = k<sub>1</sub> + k<sub>2</sub> · t<sub>½</sub> = ${fr('0.693','k')}`],
+['Activation energy',`E<sub>a(forward)</sub> − E<sub>a(reverse)</sub> = ΔH`]]},
+
+{n:'Solutions',f:[
+['Raoult',`p<sub>A</sub> = x<sub>A</sub>p°<sub>A</sub> · p<sub>total</sub> = p°<sub>A</sub>x<sub>A</sub> + p°<sub>B</sub>x<sub>B</sub>`],
+['Relative lowering',`${fr('p° − p','p°')} = x<sub>solute</sub> = ${fr('n<sub>2</sub>','n<sub>1</sub> + n<sub>2</sub>')}`],
+['Henry',`p = K<sub>H</sub>x`],
+['Colligative properties',`ΔT<sub>b</sub> = iK<sub>b</sub>m · ΔT<sub>f</sub> = iK<sub>f</sub>m · π = iCRT`],
+['van’t Hoff factor',`dissociation i = 1 + α(n − 1) · association i = 1 − α(1 − ${fr('1','n')})`],
+['Molar mass',`M<sub>2</sub> = ${fr('1000 K<sub>f</sub> w<sub>2</sub>','ΔT<sub>f</sub> w<sub>1</sub>')}`],
+['K<sub>b</sub> from enthalpy',`K<sub>b</sub> = ${fr('M<sub>1</sub>RT<sub>b</sub><sup>2</sup>','1000 ΔH<sub>vap</sub>')}`],
+['Vapour mole fraction',`y<sub>A</sub> = ${fr('p<sub>A</sub>','p<sub>total</sub>')}`]]},
+
+{n:'Solid state',f:[
+['Atoms per unit cell',`SC 1 · BCC 2 · FCC 4`],
+['Density',`ρ = ${fr('Z M','N<sub>A</sub>a<sup>3</sup>')}`],
+['Radius relations',`SC r = ${fr('a','2')} · BCC r = ${fr('√3 a','4')} · FCC r = ${fr('a','2√2')}`],
+['Packing efficiency',`SC 52.4% · BCC 68% · FCC / HCP 74%`],
+['Voids',`octahedral = N · tetrahedral = 2N · radius ratio: 0.225 (tet), 0.414 (oct), 0.732 (cubic)`],
+['Bragg',`nλ = 2d sinθ`],
+['Edge and body diagonal',`face diagonal √2 a · body diagonal √3 a`]]},
+
+{n:'Coordination compounds',f:[
+['EAN',`EAN = Z − (oxidation state) + 2 × (coordination number)`],
+['CFSE octahedral',`CFSE = (−0.4 n<sub>t2g</sub> + 0.6 n<sub>eg</sub>)Δ<sub>o</sub> + pairing energy`],
+['Tetrahedral splitting',`Δ<sub>t</sub> = ${fr('4','9')}Δ<sub>o</sub>`],
+['Magnetic moment',`μ = ${sq('n(n + 2)')} BM`],
+['Spectrochemical series',`I<sup>−</sup> &lt; Br<sup>−</sup> &lt; Cl<sup>−</sup> &lt; F<sup>−</sup> &lt; OH<sup>−</sup> &lt; H<sub>2</sub>O &lt; NH<sub>3</sub> &lt; en &lt; CN<sup>−</sup> &lt; CO`],
+['Isomer counts',`[M(AA)<sub>3</sub>] 2 optical · [MA<sub>2</sub>B<sub>2</sub>C<sub>2</sub>] 5 geometrical · [MABCD] square planar 3`]]},
+
+{n:'Bonding, periodic trends',f:[
+['Bond order (MOT)',`BO = ${fr('N<sub>b</sub> − N<sub>a</sub>','2')}`],
+['Formal charge',`FC = V − N − ${fr('B','2')}`],
+['Hybridisation number',`H = ½(V + M − C + A)`],
+['Dipole moment',`μ = q × d · % ionic = ${fr('μ<sub>obs</sub>','μ<sub>calc</sub>')} × 100`],
+['Bond angles',`sp 180° · sp<sup>2</sup> 120° · sp<sup>3</sup> 109.5° · sp<sup>3</sup>d 90°/120° · sp<sup>3</sup>d<sup>2</sup> 90°`],
+['Lattice energy trend',`∝ ${fr('q<sub>1</sub>q<sub>2</sub>','r<sub>+</sub> + r<sub>−</sub>')}`],
+['Fajans rule',`polarisation ↑ with small cation, large anion, high charge`],
+['Effective nuclear charge',`Z<sub>eff</sub> = Z − σ (Slater)`]]},
+
+{n:'Organic and analysis',f:[
+['Degree of unsaturation',`DBE = C − ${fr('H','2')} − ${fr('X','2')} + ${fr('N','2')} + 1`],
+['Carbocation stability',`3° &gt; 2° &gt; 1° &gt; CH<sub>3</sub><sup>+</sup> · more α-H means more hyperconjugation`],
+['Stereoisomer counts',`n chiral centres, no symmetry: 2<sup>n</sup> optical · n double bonds: 2<sup>n</sup> geometrical`],
+['Aromaticity',`Hückel: (4n + 2) π electrons, planar, cyclic, conjugated`],
+['Kjeldahl, Dumas',`%N = ${fr('1.4 × N × V','w')} · %N = ${fr('28 × V<sub>N<sub>2</sub></sub>','22400 × w')} × 100`],
+['Carius',`%S = ${fr('32','233')}${fr('m<sub>BaSO<sub>4</sub></sub>','m')} × 100 · %Cl = ${fr('35.5','143.5')}${fr('m<sub>AgCl</sub>','m')} × 100`],
+['Liebig',`%C = ${fr('12','44')}${fr('m<sub>CO<sub>2</sub></sub>','m')} × 100 · %H = ${fr('2','18')}${fr('m<sub>H<sub>2</sub>O</sub>','m')} × 100`],
+['SN1 and SN2',`SN1 rate = k[RX] (3° best) · SN2 rate = k[RX][Nu] (1° best)`]]}
+];
+
+/* ================= MATHEMATICS ================= */
+const MAT=[
+{n:'Sets, relations, functions, logic',f:[
+['Union count',`n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`],
+['De Morgan',`(A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′`],
+['Counting relations, functions',`relations A→B: 2<sup>mn</sup> · functions: n<sup>m</sup> · one-one: ${fr('n!','(n − m)!')}`],
+['Periods',`sin x, cos x: 2π · tan x: π · |sin x|: π · sin(ax + b): ${fr('2π','|a|')}`],
+['Logic',`p → q ≡ ∼p ∨ q · ∼(p ∧ q) ≡ ∼p ∨ ∼q · ∼(p → q) ≡ p ∧ ∼q`]]},
+
+{n:'Quadratic equations',f:[
+['Roots',`x = ${fr('−b ± √D','2a')} · D = b<sup>2</sup> − 4ac`],
+['Sum and product',`α + β = −${fr('b','a')} · αβ = ${fr('c','a')}`],
+['Form with roots α, β',`x<sup>2</sup> − (α + β)x + αβ = 0`],
+['Vertex, extreme value',`x = −${fr('b','2a')} · min/max = −${fr('D','4a')}`],
+['Common root',`(c<sub>1</sub>a<sub>2</sub> − c<sub>2</sub>a<sub>1</sub>)<sup>2</sup> = (a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub>)(b<sub>1</sub>c<sub>2</sub> − b<sub>2</sub>c<sub>1</sub>)`],
+['Cubic roots',`Σα = −${fr('b','a')} · Σαβ = ${fr('c','a')} · αβγ = −${fr('d','a')}`],
+['Always positive',`ax<sup>2</sup> + bx + c &gt; 0 ∀x ⇔ a &gt; 0 and D &lt; 0`],
+['Identities',`α<sup>2</sup> + β<sup>2</sup> = (α + β)<sup>2</sup> − 2αβ · α<sup>3</sup> + β<sup>3</sup> = (α + β)<sup>3</sup> − 3αβ(α + β)`]]},
+
+{n:'Sequences and series',f:[
+['AP',`a<sub>n</sub> = a + (n − 1)d · S<sub>n</sub> = ${fr('n','2')}[2a + (n − 1)d]`],
+['GP',`a<sub>n</sub> = ar<sup>n−1</sup> · S<sub>n</sub> = ${fr('a(r<sup>n</sup> − 1)','r − 1')} · S<sub>∞</sub> = ${fr('a','1 − r')}, |r| &lt; 1`],
+['Means',`AM = ${fr('a + b','2')} · GM = ${sq('ab')} · HM = ${fr('2ab','a + b')} · AM ≥ GM ≥ HM · GM<sup>2</sup> = AM·HM`],
+['Standard sums',`Σn = ${fr('n(n + 1)','2')} · Σn<sup>2</sup> = ${fr('n(n + 1)(2n + 1)','6')} · Σn<sup>3</sup> = (${fr('n(n + 1)','2')})<sup>2</sup>`],
+['Arithmetico-geometric',`S<sub>∞</sub> = ${fr('a','1 − r')} + ${fr('dr','(1 − r)<sup>2</sup>')}`],
+['Telescoping',`${fr('1','r(r + 1)')} = ${fr('1','r')} − ${fr('1','r + 1')}`],
+['Log rules',`log(mn) = log m + log n · log<sub>a</sub>b = ${fr('1','log<sub>b</sub>a')} · a<sup>log<sub>a</sub>x</sup> = x`]]},
+
+{n:'Trigonometry',f:[
+['Identities',`sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1 · 1 + tan<sup>2</sup>θ = sec<sup>2</sup>θ · 1 + cot<sup>2</sup>θ = cosec<sup>2</sup>θ`],
+['Compound angles',`sin(A ± B) = sinAcosB ± cosAsinB · cos(A ± B) = cosAcosB ∓ sinAsinB`],
+['tan(A ± B)',`${fr('tanA ± tanB','1 ∓ tanA tanB')}`],
+['Double angle',`sin2A = 2sinAcosA · cos2A = 2cos<sup>2</sup>A − 1 = 1 − 2sin<sup>2</sup>A · tan2A = ${fr('2tanA','1 − tan<sup>2</sup>A')}`],
+['Triple angle',`sin3A = 3sinA − 4sin<sup>3</sup>A · cos3A = 4cos<sup>3</sup>A − 3cosA`],
+['Sum to product',`sinC + sinD = 2sin${fr('C + D','2')}cos${fr('C − D','2')} · cosC + cosD = 2cos${fr('C + D','2')}cos${fr('C − D','2')}`],
+['General solutions',`sinθ = sinα: θ = nπ + (−1)<sup>n</sup>α · cosθ = cosα: θ = 2nπ ± α · tanθ = tanα: θ = nπ + α`],
+['Sine, cosine rule',`${fr('a','sinA')} = 2R · c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> − 2ab cosC`],
+['Triangle area, radii',`Δ = ½ab sinC = ${sq('s(s − a)(s − b)(s − c)')} · r = ${fr('Δ','s')} · R = ${fr('abc','4Δ')}`],
+['Half angle',`tan${fr('A','2')} = ${sq(fr('(s − b)(s − c)','s(s − a)'))}`],
+['Range',`a sinθ + b cosθ ∈ [−${sq('a<sup>2</sup> + b<sup>2</sup>')}, ${sq('a<sup>2</sup> + b<sup>2</sup>')}]`],
+['Special values',`sin15° = ${fr('√6 − √2','4')} · sin18° = ${fr('√5 − 1','4')} · cos36° = ${fr('√5 + 1','4')}`],
+['Product of cosines',`cosA cos2A cos4A … = ${fr('sin 2<sup>n</sup>A','2<sup>n</sup> sinA')}`]]},
+
+{n:'Inverse trigonometry',f:[
+['Principal ranges',`sin<sup>−1</sup>: [−${fr('π','2')}, ${fr('π','2')}] · cos<sup>−1</sup>: [0, π] · tan<sup>−1</sup>: (−${fr('π','2')}, ${fr('π','2')})`],
+['Complements',`sin<sup>−1</sup>x + cos<sup>−1</sup>x = ${fr('π','2')} · tan<sup>−1</sup>x + cot<sup>−1</sup>x = ${fr('π','2')}`],
+['Negatives',`sin<sup>−1</sup>(−x) = −sin<sup>−1</sup>x · cos<sup>−1</sup>(−x) = π − cos<sup>−1</sup>x`],
+['Sum of tan inverses',`tan<sup>−1</sup>x + tan<sup>−1</sup>y = tan<sup>−1</sup>${fr('x + y','1 − xy')} (xy &lt; 1)`],
+['Double angle form',`2tan<sup>−1</sup>x = sin<sup>−1</sup>${fr('2x','1 + x<sup>2</sup>')} = cos<sup>−1</sup>${fr('1 − x<sup>2</sup>','1 + x<sup>2</sup>')}`],
+['Composition',`sin(sin<sup>−1</sup>x) = x for x ∈ [−1, 1] · sin<sup>−1</sup>(sin x) = x for x ∈ [−${fr('π','2')}, ${fr('π','2')}]`]]},
+
+{n:'Complex numbers',f:[
+['Modulus, conjugate',`|z| = ${sq('x<sup>2</sup> + y<sup>2</sup>')} · z z̄ = |z|<sup>2</sup> · z<sup>−1</sup> = ${fr('z̄','|z|<sup>2</sup>')}`],
+['Polar form',`z = r(cosθ + i sinθ) = re<sup>iθ</sup>`],
+['De Moivre',`(cosθ + i sinθ)<sup>n</sup> = cos nθ + i sin nθ`],
+['Cube roots of unity',`1 + ω + ω<sup>2</sup> = 0 · ω<sup>3</sup> = 1`],
+['nth roots of unity',`e<sup>2πik/n</sup>, k = 0…n − 1 · sum = 0 · product = (−1)<sup>n−1</sup>`],
+['Triangle inequality',`|z<sub>1</sub> + z<sub>2</sub>| ≤ |z<sub>1</sub>| + |z<sub>2</sub>| · ||z<sub>1</sub>| − |z<sub>2</sub>|| ≤ |z<sub>1</sub> − z<sub>2</sub>|`],
+['Parallelogram law',`|z<sub>1</sub> + z<sub>2</sub>|<sup>2</sup> + |z<sub>1</sub> − z<sub>2</sub>|<sup>2</sup> = 2(|z<sub>1</sub>|<sup>2</sup> + |z<sub>2</sub>|<sup>2</sup>)`],
+['Loci',`|z − z<sub>0</sub>| = r circle · |z − z<sub>1</sub>| = |z − z<sub>2</sub>| perpendicular bisector · |z − z<sub>1</sub>| + |z − z<sub>2</sub>| = 2a ellipse`],
+['Rotation',`z − z<sub>0</sub> = (z<sub>1</sub> − z<sub>0</sub>)e<sup>iθ</sup>`],
+['Equilateral triangle',`z<sub>1</sub><sup>2</sup> + z<sub>2</sub><sup>2</sup> + z<sub>3</sub><sup>2</sup> = z<sub>1</sub>z<sub>2</sub> + z<sub>2</sub>z<sub>3</sub> + z<sub>3</sub>z<sub>1</sub>`],
+['Powers of i',`i<sup>4k</sup> = 1 · i<sup>4k+1</sup> = i · i<sup>4k+2</sup> = −1 · i<sup>4k+3</sup> = −i`]]},
+
+{n:'Permutations, combinations',f:[
+['Basic counts',`<sup>n</sup>P<sub>r</sub> = ${fr('n!','(n − r)!')} · <sup>n</sup>C<sub>r</sub> = ${fr('n!','r!(n − r)!')}`],
+['Identities',`<sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n−r</sub> · <sup>n</sup>C<sub>r</sub> + <sup>n</sup>C<sub>r−1</sub> = <sup>n+1</sup>C<sub>r</sub>`],
+['Circular arrangement',`(n − 1)! · necklace ${fr('(n − 1)!','2')}`],
+['Repeated objects',`${fr('n!','p!q!r!')}`],
+['Distribution',`n identical into r groups (empty allowed): <sup>n+r−1</sup>C<sub>r−1</sub> · none empty: <sup>n−1</sup>C<sub>r−1</sub>`],
+['Derangements',`D<sub>n</sub> = n!(1 − ${fr('1','1!')} + ${fr('1','2!')} − … + ${fr('(−1)<sup>n</sup>','n!')})`],
+['Dividing into groups',`equal groups of size k, m groups: ${fr('(mk)!','(k!)<sup>m</sup> m!')}`],
+['Divisors',`N = p<sup>a</sup>q<sup>b</sup>… ⇒ count = (a + 1)(b + 1)…`],
+['Geometry counts',`diagonals ${fr('n(n − 3)','2')} · rectangles in n×n grid = (<sup>n+1</sup>C<sub>2</sub>)<sup>2</sup>`]]},
+
+{n:'Binomial theorem',f:[
+['Expansion',`(x + a)<sup>n</sup> = Σ <sup>n</sup>C<sub>r</sub> x<sup>n−r</sup>a<sup>r</sup>`],
+['General term',`T<sub>r+1</sub> = <sup>n</sup>C<sub>r</sub> x<sup>n−r</sup>a<sup>r</sup> · ${fr('T<sub>r+1</sub>','T<sub>r</sub>')} = ${fr('n − r + 1','r')}${fr('a','x')}`],
+['Sums of coefficients',`Σ <sup>n</sup>C<sub>r</sub> = 2<sup>n</sup> · Σ (−1)<sup>r</sup> <sup>n</sup>C<sub>r</sub> = 0 · even terms = odd terms = 2<sup>n−1</sup>`],
+['Middle term',`n even: T<sub>n/2+1</sub> · n odd: T<sub>(n+1)/2</sub> and T<sub>(n+3)/2</sub>`],
+['Negative / fractional index',`(1 + x)<sup>n</sup> = 1 + nx + ${fr('n(n − 1)','2!')}x<sup>2</sup> + … for |x| &lt; 1`],
+['Useful identity',`<sup>n</sup>C<sub>r</sub> = ${fr('n','r')} <sup>n−1</sup>C<sub>r−1</sub> · r·<sup>n</sup>C<sub>r</sub> = n·<sup>n−1</sup>C<sub>r−1</sub>`],
+['Vandermonde',`Σ <sup>m</sup>C<sub>r</sub> <sup>n</sup>C<sub>k−r</sub> = <sup>m+n</sup>C<sub>k</sub>`]]},
+
+{n:'Probability',f:[
+['Basic',`P(A) = ${fr('n(A)','n(S)')} · P(A ∪ B) = P(A) + P(B) − P(A ∩ B)`],
+['Conditional',`P(A|B) = ${fr('P(A ∩ B)','P(B)')}`],
+['Independent events',`P(A ∩ B) = P(A)P(B)`],
+['Total probability',`P(A) = ΣP(E<sub>i</sub>)P(A|E<sub>i</sub>)`],
+['Bayes',`P(E<sub>i</sub>|A) = ${fr('P(E<sub>i</sub>)P(A|E<sub>i</sub>)','ΣP(E<sub>j</sub>)P(A|E<sub>j</sub>)')}`],
+['Binomial distribution',`P(X = r) = <sup>n</sup>C<sub>r</sub>p<sup>r</sup>q<sup>n−r</sup> · mean np · variance npq`],
+['Mean, variance',`E(X) = Σx p · Var(X) = E(X<sup>2</sup>) − [E(X)]<sup>2</sup>`],
+['At least one',`P(at least one) = 1 − P(none)`]]},
+
+{n:'Matrices, determinants',f:[
+['Inverse',`A<sup>−1</sup> = ${fr('adj A','|A|')} · A·adj A = |A| I`],
+['Determinant rules',`|AB| = |A||B| · |kA| = k<sup>n</sup>|A| · |adj A| = |A|<sup>n−1</sup> · |A<sup>−1</sup>| = ${fr('1','|A|')}`],
+['Transpose, inverse of product',`(AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup> · (AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>`],
+['Cramer',`x = ${fr('D<sub>1</sub>','D')}, y = ${fr('D<sub>2</sub>','D')}, z = ${fr('D<sub>3</sub>','D')}`],
+['System consistency',`D ≠ 0: unique solution · D = 0 and all D<sub>i</sub> = 0: infinite or none · homogeneous: D ≠ 0 only trivial`],
+['Special matrices',`skew-symmetric odd order: |A| = 0 · orthogonal: AA<sup>T</sup> = I`],
+['Cayley–Hamilton',`A satisfies its characteristic equation |A − λI| = 0`],
+['Area of triangle',`Δ = ½ |det[x<sub>i</sub> y<sub>i</sub> 1]|`],
+['Adjoint of adjoint',`adj(adj A) = |A|<sup>n−2</sup>A`]]},
+
+{n:'Straight lines',f:[
+['Forms',`y − y<sub>1</sub> = m(x − x<sub>1</sub>) · ${fr('x','a')} + ${fr('y','b')} = 1 · x cosα + y sinα = p`],
+['Distance point to line',`d = ${fr('|Ax<sub>1</sub> + By<sub>1</sub> + C|','√(A<sup>2</sup> + B<sup>2</sup>)')}`],
+['Distance between parallel lines',`d = ${fr('|C<sub>1</sub> − C<sub>2</sub>|','√(A<sup>2</sup> + B<sup>2</sup>)')}`],
+['Angle between lines',`tanθ = |${fr('m<sub>1</sub> − m<sub>2</sub>','1 + m<sub>1</sub>m<sub>2</sub>')}|`],
+['Section formula',`internal: ${fr('mx<sub>2</sub> + nx<sub>1</sub>','m + n')} · external: ${fr('mx<sub>2</sub> − nx<sub>1</sub>','m − n')}`],
+['Family of lines',`L<sub>1</sub> + λL<sub>2</sub> = 0`],
+['Pair of lines',`ax<sup>2</sup> + 2hxy + by<sup>2</sup> = 0 · tanθ = ${fr('2√(h<sup>2</sup> − ab)','a + b')}`],
+['Triangle centres',`centroid ${fr('Σx','3')} · incentre ${fr('ax<sub>1</sub> + bx<sub>2</sub> + cx<sub>3</sub>','a + b + c')}`],
+['Reflection of point',`${fr('x′ − x<sub>1</sub>','A')} = ${fr('y′ − y<sub>1</sub>','B')} = −${fr('2(Ax<sub>1</sub> + By<sub>1</sub> + C)','A<sup>2</sup> + B<sup>2</sup>')}`]]},
+
+{n:'Circles',f:[
+['Equations',`x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup> · (x − h)<sup>2</sup> + (y − k)<sup>2</sup> = r<sup>2</sup>`],
+['General form',`x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0 · centre (−g, −f) · r = ${sq('g<sup>2</sup> + f<sup>2</sup> − c')}`],
+['Tangent at (x₁, y₁)',`xx<sub>1</sub> + yy<sub>1</sub> + g(x + x<sub>1</sub>) + f(y + y<sub>1</sub>) + c = 0`],
+['Tangent length',`L = ${sq('S<sub>1</sub>')}`],
+['Tangent of slope m',`y = mx ± r${sq('1 + m<sup>2</sup>')}`],
+['Chord of contact',`T = 0 · pair of tangents: SS<sub>1</sub> = T<sup>2</sup>`],
+['Radical axis',`S<sub>1</sub> − S<sub>2</sub> = 0`],
+['Orthogonal circles',`2g<sub>1</sub>g<sub>2</sub> + 2f<sub>1</sub>f<sub>2</sub> = c<sub>1</sub> + c<sub>2</sub>`],
+['Chord length',`2${sq('r<sup>2</sup> − d<sup>2</sup>')}`],
+['Diameter form',`(x − x<sub>1</sub>)(x − x<sub>2</sub>) + (y − y<sub>1</sub>)(y − y<sub>2</sub>) = 0`],
+['Family of circles',`S + λL = 0 · S<sub>1</sub> + λS<sub>2</sub> = 0`],
+['Common tangents',`d &gt; r<sub>1</sub> + r<sub>2</sub>: 4 · d = r<sub>1</sub> + r<sub>2</sub>: 3 · intersecting: 2 · internal touch: 1`]]},
+
+{n:'Conic sections',f:[
+['Parabola y² = 4ax',`focus (a, 0) · directrix x = −a · latus rectum 4a · point (at<sup>2</sup>, 2at)`],
+['Parabola tangent, normal',`tangent y = mx + ${fr('a','m')} · normal y = mx − 2am − am<sup>3</sup> · at t: ty = x + at<sup>2</sup>`],
+['Parabola focal chord',`t<sub>1</sub>t<sub>2</sub> = −1 · focal distance x + a`],
+['Ellipse',`${fr('x<sup>2</sup>','a<sup>2</sup>')} + ${fr('y<sup>2</sup>','b<sup>2</sup>')} = 1 · b<sup>2</sup> = a<sup>2</sup>(1 − e<sup>2</sup>) · foci (±ae, 0) · LR ${fr('2b<sup>2</sup>','a')}`],
+['Ellipse tangent',`y = mx ± ${sq('a<sup>2</sup>m<sup>2</sup> + b<sup>2</sup>')} · point (a cosθ, b sinθ) · director circle x<sup>2</sup> + y<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>`],
+['Ellipse focal distances',`PF<sub>1</sub> + PF<sub>2</sub> = 2a · directrix x = ±${fr('a','e')}`],
+['Hyperbola',`${fr('x<sup>2</sup>','a<sup>2</sup>')} − ${fr('y<sup>2</sup>','b<sup>2</sup>')} = 1 · b<sup>2</sup> = a<sup>2</sup>(e<sup>2</sup> − 1) · foci (±ae, 0) · LR ${fr('2b<sup>2</sup>','a')}`],
+['Hyperbola tangent, asymptotes',`y = mx ± ${sq('a<sup>2</sup>m<sup>2</sup> − b<sup>2</sup>')} · asymptotes y = ±${fr('b','a')}x · |PF<sub>1</sub> − PF<sub>2</sub>| = 2a`],
+['Rectangular hyperbola',`e = √2 · xy = c<sup>2</sup> · asymptotes ⟂`],
+['Eccentricity',`parabola 1 · ellipse &lt; 1 · hyperbola &gt; 1`]]},
+
+{n:'Limits, continuity',f:[
+['Standard limits',`lim ${fr('sin x','x')} = 1 · lim ${fr('tan x','x')} = 1 · lim ${fr('1 − cos x','x<sup>2</sup>')} = ${fr('1','2')}`],
+['Exponential, log',`lim ${fr('e<sup>x</sup> − 1','x')} = 1 · lim ${fr('a<sup>x</sup> − 1','x')} = ln a · lim ${fr('ln(1 + x)','x')} = 1`],
+['Power',`lim ${fr('x<sup>n</sup> − a<sup>n</sup>','x − a')} = na<sup>n−1</sup>`],
+['Number e',`lim (1 + x)<sup>1/x</sup> = e · lim (1 + ${fr('1','x')})<sup>x</sup> = e · lim (1 + ax)<sup>b/x</sup> = e<sup>ab</sup>`],
+['1^∞ form',`lim f<sup>g</sup> = e<sup>lim g(f − 1)</sup>`],
+['L’Hôpital',`lim ${fr('f','g')} = lim ${fr('f′','g′')} for 0/0 or ∞/∞`],
+['Series',`e<sup>x</sup> = 1 + x + ${fr('x<sup>2</sup>','2!')} + … · sin x = x − ${fr('x<sup>3</sup>','3!')} + … · cos x = 1 − ${fr('x<sup>2</sup>','2!')} + …`],
+['More series',`ln(1 + x) = x − ${fr('x<sup>2</sup>','2')} + ${fr('x<sup>3</sup>','3')} − … · tan x = x + ${fr('x<sup>3</sup>','3')} + …`],
+['Continuity',`LHL = RHL = f(a)`]]},
+
+{n:'Differentiation',f:[
+['Basic derivatives',`(x<sup>n</sup>)′ = nx<sup>n−1</sup> · (e<sup>x</sup>)′ = e<sup>x</sup> · (a<sup>x</sup>)′ = a<sup>x</sup> ln a · (ln x)′ = ${fr('1','x')}`],
+['Trig derivatives',`(sin x)′ = cos x · (cos x)′ = −sin x · (tan x)′ = sec<sup>2</sup>x · (sec x)′ = sec x tan x · (cosec x)′ = −cosec x cot x`],
+['Inverse trig',`(sin<sup>−1</sup>x)′ = ${fr('1','√(1 − x<sup>2</sup>)')} · (tan<sup>−1</sup>x)′ = ${fr('1','1 + x<sup>2</sup>')} · (sec<sup>−1</sup>x)′ = ${fr('1','|x|√(x<sup>2</sup> − 1)')}`],
+['Rules',`(uv)′ = u′v + uv′ · (${fr('u','v')})′ = ${fr('u′v − uv′','v<sup>2</sup>')} · chain: ${fr('dy','dx')} = ${fr('dy','du')}${fr('du','dx')}`],
+['Parametric',`${fr('dy','dx')} = ${fr('dy/dt','dx/dt')} · ${fr('d<sup>2</sup>y','dx<sup>2</sup>')} = ${fr('d/dt(dy/dx)','dx/dt')}`],
+['Logarithmic differentiation',`y = f(x)<sup>g(x)</sup> ⇒ y′ = y[g′ ln f + ${fr('g f′','f')}]`],
+['Inverse function',`${fr('dx','dy')} = ${fr('1','dy/dx')}`],
+['Leibnitz',`(uv)<sup>(n)</sup> = Σ <sup>n</sup>C<sub>r</sub> u<sup>(n−r)</sup>v<sup>(r)</sup>`],
+['Rolle, LMVT',`Rolle: f′(c) = 0 · LMVT: f′(c) = ${fr('f(b) − f(a)','b − a')}`]]},
+
+{n:'Applications of derivatives',f:[
+['Tangent, normal',`tangent: y − y<sub>1</sub> = f′(x<sub>1</sub>)(x − x<sub>1</sub>) · normal slope = −${fr('1','f′')}`],
+['Monotonicity',`f′ &gt; 0 increasing · f′ &lt; 0 decreasing`],
+['Extrema',`f′ = 0 and f″ &lt; 0 maximum · f″ &gt; 0 minimum`],
+['Subtangent, subnormal',`subtangent = |${fr('y','y′')}| · subnormal = |yy′|`],
+['Approximation',`f(x + h) ≈ f(x) + h f′(x)`],
+['Rate of change',`${fr('dV','dt')} = ${fr('dV','dr')}${fr('dr','dt')}`],
+['Mensuration',`sphere V = ${fr('4','3')}πr<sup>3</sup>, S = 4πr<sup>2</sup> · cone V = ${fr('1','3')}πr<sup>2</sup>h · CSA πrl · cylinder V = πr<sup>2</sup>h`],
+['Angle between curves',`tanθ = |${fr('m<sub>1</sub> − m<sub>2</sub>','1 + m<sub>1</sub>m<sub>2</sub>')}|`]]},
+
+{n:'Indefinite integrals',f:[
+['Power, reciprocal',`∫x<sup>n</sup>dx = ${fr('x<sup>n+1</sup>','n + 1')} · ∫${fr('1','x')}dx = ln|x|`],
+['Exponentials',`∫e<sup>x</sup>dx = e<sup>x</sup> · ∫a<sup>x</sup>dx = ${fr('a<sup>x</sup>','ln a')}`],
+['Trig',`∫sin x = −cos x · ∫cos x = sin x · ∫sec<sup>2</sup>x = tan x · ∫cosec<sup>2</sup>x = −cot x`],
+['Trig products',`∫sec x tan x = sec x · ∫cosec x cot x = −cosec x`],
+['tan, cot, sec, cosec',`∫tan x = ln|sec x| · ∫cot x = ln|sin x| · ∫sec x = ln|sec x + tan x| · ∫cosec x = ln|cosec x − cot x|`],
+['Rational forms',`∫${fr('dx','a<sup>2</sup> + x<sup>2</sup>')} = ${fr('1','a')}tan<sup>−1</sup>${fr('x','a')} · ∫${fr('dx','x<sup>2</sup> − a<sup>2</sup>')} = ${fr('1','2a')}ln|${fr('x − a','x + a')}|`],
+['Root forms',`∫${fr('dx','√(a<sup>2</sup> − x<sup>2</sup>)')} = sin<sup>−1</sup>${fr('x','a')} · ∫${fr('dx','√(x<sup>2</sup> ± a<sup>2</sup>)')} = ln|x + √(x<sup>2</sup> ± a<sup>2</sup>)|`],
+['Root integrals',`∫√(a<sup>2</sup> − x<sup>2</sup>)dx = ${fr('x','2')}√(a<sup>2</sup> − x<sup>2</sup>) + ${fr('a<sup>2</sup>','2')}sin<sup>−1</sup>${fr('x','a')}`],
+['Special exponential',`∫e<sup>x</sup>[f(x) + f′(x)]dx = e<sup>x</sup>f(x)`],
+['e^{ax} sin / cos',`∫e<sup>ax</sup>sin bx dx = ${fr('e<sup>ax</sup>(a sin bx − b cos bx)','a<sup>2</sup> + b<sup>2</sup>')}`],
+['By parts (ILATE)',`∫u v dx = u∫v dx − ∫(u′∫v dx)dx`],
+['Substitutions',`∫f′(x)/f(x) dx = ln|f(x)| · ∫f(ax + b)dx = ${fr('F(ax + b)','a')}`]]},
+
+{n:'Definite integrals',f:[
+['King property',`∫<sub>a</sub><sup>b</sup>f(x)dx = ∫<sub>a</sub><sup>b</sup>f(a + b − x)dx`],
+['Even, odd',`even: ∫<sub>−a</sub><sup>a</sup> = 2∫<sub>0</sub><sup>a</sup> · odd: ∫<sub>−a</sub><sup>a</sup> = 0`],
+['Splitting at 2a',`∫<sub>0</sub><sup>2a</sup>f(x)dx = ∫<sub>0</sub><sup>a</sup>[f(x) + f(2a − x)]dx`],
+['Periodic',`∫<sub>0</sub><sup>nT</sup>f = n∫<sub>0</sub><sup>T</sup>f`],
+['Trig symmetric',`∫<sub>0</sub><sup>π/2</sup>${fr('sin x','sin x + cos x')}dx = ${fr('π','4')} · ∫<sub>0</sub><sup>π/2</sup>f(sin x) = ∫<sub>0</sub><sup>π/2</sup>f(cos x)`],
+['x f(sin x)',`∫<sub>0</sub><sup>π</sup>x f(sin x)dx = ${fr('π','2')}∫<sub>0</sub><sup>π</sup>f(sin x)dx`],
+['Wallis',`∫<sub>0</sub><sup>π/2</sup>sin<sup>n</sup>x dx = ${fr('(n − 1)(n − 3)…','n(n − 2)…')} × (${fr('π','2')} if n even)`],
+['Leibniz rule',`${fr('d','dx')}∫<sub>g(x)</sub><sup>h(x)</sup>f(t)dt = f(h)h′ − f(g)g′`],
+['Riemann sum',`lim ${fr('1','n')}Σ f(${fr('r','n')}) = ∫<sub>0</sub><sup>1</sup>f(x)dx`],
+['Log integral',`∫<sub>0</sub><sup>π/2</sup>ln sin x dx = −${fr('π','2')}ln 2`],
+['Bounds',`m(b − a) ≤ ∫<sub>a</sub><sup>b</sup>f ≤ M(b − a)`]]},
+
+{n:'Area, differential equations',f:[
+['Area under curve',`A = ∫<sub>a</sub><sup>b</sup>y dx · between curves ∫(f − g)dx`],
+['Standard areas',`circle πr<sup>2</sup> · ellipse πab · y<sup>2</sup> = 4ax and x<sup>2</sup> = 4by: ${fr('16ab','3')}`],
+['Parabola segment',`area = ${fr('2','3')} × base × height`],
+['Order, degree',`order = highest derivative · degree = its power (polynomial in derivatives)`],
+['Variable separable',`${fr('dy','dx')} = f(x)g(y) ⇒ ∫${fr('dy','g(y)')} = ∫f(x)dx`],
+['Homogeneous',`${fr('dy','dx')} = f(${fr('y','x')}) · put y = vx`],
+['Linear first order',`${fr('dy','dx')} + Py = Q · IF = e<sup>∫P dx</sup> · y·IF = ∫Q·IF dx`],
+['Bernoulli',`${fr('dy','dx')} + Py = Qy<sup>n</sup> · put z = y<sup>1−n</sup>`],
+['Newton cooling, growth',`${fr('dT','dt')} = −k(T − T<sub>0</sub>) · ${fr('dN','dt')} = kN`],
+['Family of curves',`number of arbitrary constants = order of DE`]]},
+
+{n:'Vectors and 3D geometry',f:[
+['Dot product',`a·b = |a||b|cosθ · projection of a on b = ${fr('a·b','|b|')}`],
+['Cross product',`|a × b| = |a||b| sinθ · parallelogram area |a × b| · triangle ½|a × b|`],
+['Triple product',`[a b c] = a·(b × c) · volume of parallelepiped |[a b c]| · tetrahedron ${fr('1','6')}|[a b c]|`],
+['Coplanar',`[a b c] = 0`],
+['Vector triple product',`a × (b × c) = (a·c)b − (a·b)c`],
+['Lagrange identity',`|a × b|<sup>2</sup> = |a|<sup>2</sup>|b|<sup>2</sup> − (a·b)<sup>2</sup>`],
+['Section formula',`r = ${fr('m b + n a','m + n')}`],
+['Direction cosines',`l<sup>2</sup> + m<sup>2</sup> + n<sup>2</sup> = 1 · cosθ = l<sub>1</sub>l<sub>2</sub> + m<sub>1</sub>m<sub>2</sub> + n<sub>1</sub>n<sub>2</sub>`],
+['Line in 3D',`${fr('x − x<sub>1</sub>','l')} = ${fr('y − y<sub>1</sub>','m')} = ${fr('z − z<sub>1</sub>','n')}`],
+['Plane',`ax + by + cz = d · intercept form ${fr('x','a')} + ${fr('y','b')} + ${fr('z','c')} = 1`],
+['Distance point to plane',`${fr('|ax<sub>1</sub> + by<sub>1</sub> + cz<sub>1</sub> − d|','√(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>)')}`],
+['Angle line and plane',`sinθ = ${fr('|a·n|','|a||n|')} · planes: cosθ = ${fr('|n<sub>1</sub>·n<sub>2</sub>|','|n<sub>1</sub>||n<sub>2</sub>|')}`],
+['Shortest distance (skew lines)',`d = ${fr('|(a<sub>2</sub> − a<sub>1</sub>)·(b<sub>1</sub> × b<sub>2</sub>)|','|b<sub>1</sub> × b<sub>2</sub>|')}`],
+['Parallel planes',`d = ${fr('|d<sub>1</sub> − d<sub>2</sub>|','|n|')}`]]},
+
+{n:'Statistics',f:[
+['Mean, variance',`x̄ = ${fr('Σx','n')} · σ<sup>2</sup> = ${fr('Σx<sup>2</sup>','n')} − x̄<sup>2</sup>`],
+['Coefficient of variation',`CV = ${fr('σ','x̄')} × 100`],
+['Linear transformation',`y = ax + b ⇒ ȳ = ax̄ + b · σ<sub>y</sub> = |a|σ<sub>x</sub>`],
+['First n natural numbers',`mean ${fr('n + 1','2')} · variance ${fr('n<sup>2</sup> − 1','12')}`],
+['Mode relation',`Mode ≈ 3 Median − 2 Mean`],
+['Combined mean',`x̄ = ${fr('n<sub>1</sub>x̄<sub>1</sub> + n<sub>2</sub>x̄<sub>2</sub>','n<sub>1</sub> + n<sub>2</sub>')}`],
+['Combined variance',`σ<sup>2</sup> = ${fr('n<sub>1</sub>(σ<sub>1</sub><sup>2</sup> + d<sub>1</sub><sup>2</sup>) + n<sub>2</sub>(σ<sub>2</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup>)','n<sub>1</sub> + n<sub>2</sub>')}`],
+['Mean deviation',`MD = ${fr('Σ|x − a|','n')} (least about the median)`]]}
+];
+
+const DATA={p:{name:'Physics',ch:PHY},c:{name:'Chemistry',ch:CHE},m:{name:'Maths',ch:MAT}};
+const KEY='jee-known-v1';
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+let sub='p', query='';
+const $=id=>document.getElementById(id);
+const plain=h=>h.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').toLowerCase();
+const total=s=>DATA[s].ch.reduce((a,c)=>a+c.f.length,0);
+const knownCount=s=>{let k=0;DATA[s].ch.forEach((c,ci)=>c.f.forEach((_,fi)=>{if(known.has(`${s}:${ci}:${fi}`))k++}));return k};
+
+function renderTabs(){
+  $('tabs').innerHTML=Object.keys(DATA).map(s=>{
+    const t=total(s),k=knownCount(s);
+    return `<button class="tab" role="tab" data-s="${s}" aria-selected="${s===sub&&!query}"><span>${DATA[s].name}</span><small>${k} / ${t}</small><span class="meter"><i style="width:${t?k/t*100:0}%"></i></span></button>`}).join('');
+  const T=Object.keys(DATA).reduce((a,s)=>a+total(s),0),K=Object.keys(DATA).reduce((a,s)=>a+knownCount(s),0);
+  $('prog').textContent=`${K} of ${T} formulas ticked`;
+}
+
+function card(s,ci,fi,f){
+  const id=`${s}:${ci}:${fi}`, k=known.has(id);
+  return `<div class="card${k?' known':''}" data-id="${id}" tabindex="0"><div class="nm">${f[0]}</div><div class="fm">${f[1]}</div><button class="chk" data-id="${id}" aria-label="Mark as known" aria-pressed="${k}">✓</button></div>`;
+}
+
+function render(){
+  document.body.dataset.sub=sub;
+  const q=query.trim().toLowerCase();
+  let html='',chips='';
+  const subs=q?Object.keys(DATA):[sub];
+  let any=false;
+  subs.forEach(s=>{
+    DATA[s].ch.forEach((c,ci)=>{
+      const items=c.f.map((f,fi)=>[f,fi]).filter(([f])=>!q||plain(f[0]+' '+f[1]+' '+c.n).includes(q));
+      if(!items.length)return;
+      any=true;
+      const sid=`ch-${s}-${ci}`;
+      chips+=`<a class="chip" href="#${sid}" data-go="${sid}">${c.n}</a>`;
+      html+=`<section class="ch" id="${sid}"><h2>${q?`<em>${DATA[s].name}</em>`:''}${c.n}<span class="cnt">${items.length} formulas</span></h2><div class="grid">${items.map(([f,fi])=>card(s,ci,fi,f)).join('')}</div></section>`;
+    });
+  });
+  $('main').innerHTML=any?html:'<div class="empty">No formula matches. Try a shorter word.</div>';
+  $('chips').innerHTML=chips;
+  renderTabs();
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;sub=b.dataset.s;query='';$('q').value='';render();window.scrollTo({top:0})});
+$('q').addEventListener('input',e=>{query=e.target.value;render()});
+$('chips').addEventListener('click',e=>{const a=e.target.closest('.chip');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+$('main').addEventListener('click',e=>{
+  const chk=e.target.closest('.chk');
+  const cardEl=e.target.closest('.card');
+  if(chk){
+    const id=chk.dataset.id;
+    if(known.has(id))known.delete(id);else known.add(id);
+    save();
+    cardEl.classList.toggle('known',known.has(id));
+    chk.setAttribute('aria-pressed',known.has(id));
+    renderTabs();
+    return;
+  }
+  if(cardEl&&document.body.classList.contains('recall'))cardEl.classList.toggle('shown');
+});
+$('main').addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('card')&&document.body.classList.contains('recall')){e.preventDefault();e.target.classList.toggle('shown')}
+});
+function toggle(btn,cls){const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on);if(cls==='recall')document.querySelectorAll('.card.shown').forEach(c=>c.classList.remove('shown'))}
+$('recall').addEventListener('click',e=>toggle(e.currentTarget,'recall'));
+$('hidek').addEventListener('click',e=>toggle(e.currentTarget,'hidek'));
+let armed=false;
+$('reset').addEventListener('click',e=>{
+  if(!armed){armed=true;e.currentTarget.textContent='Tap again to clear';setTimeout(()=>{armed=false;$('reset').textContent='Reset ticks'},3000);return}
+  known.clear();save();armed=false;e.currentTarget.textContent='Reset ticks';render();
+});
+render();
+</script>
+
+</body>
+</html>
